@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DhiyaCraft — Dhiya Umapathy</title>
+<meta name="description" content="DhiyaCraft — the Minecraft-themed portfolio of Dhiya Umapathy, Level 17 Commerce student, violinist, and builder of ideas.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loading-screen" aria-live="polite">
+  <div class="load-inner">
+    <div class="load-title">DHIYACRAFT</div>
+    <div class="load-status" id="load-status">Generating World...</div>
+    <div class="load-bar-track">
+      <div class="load-bar-fill" id="load-bar-fill"></div>
+      <div class="load-bar-glint"></div>
+    </div>
+    <div class="load-percent" id="load-percent">0%</div>
+    <div class="load-blocks" aria-hidden="true">
+      <span class="lb lb-grass"></span>
+      <span class="lb lb-dirt"></span>
+      <span class="lb lb-stone"></span>
+      <span class="lb lb-plank"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ XP ORBS LAYER (floats above everything) ============ -->
+<div id="xp-orb-layer" aria-hidden="true"></div>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ============ COMMAND CONSOLE ============ -->
+<div id="command-console" class="hidden" role="dialog" aria-label="Command console">
+  <div class="console-inner">
+    <div class="console-output" id="console-output">
+      <p class="console-line console-hint">Type <span class="key-tag">/help</span> for a list of commands. Press <span class="key-tag">Esc</span> to close.</p>
+    </div>
+    <div class="console-input-row">
+      <span class="console-caret">/</span>
+      <input type="text" id="console-input" autocomplete="off" spellcheck="false" placeholder="type a command…">
+    </div>
+  </div>
+</div>
+
+<!-- ============ SKIP LINK ============ -->
+<a href="#about" class="skip-link">Skip to content</a>
+
+<!-- ============ INVENTORY NAV ============ -->
+<nav id="inventory-nav" aria-label="Section navigation">
+  <button id="inventory-toggle" aria-expanded="false" aria-controls="inventory-bar">
+    <span class="hotbar-icon">🎒</span>
+    <span class="toggle-label">Inventory</span>
+    <span class="toggle-key">M</span>
+  </button>
+
+  <div id="inventory-bar" class="inventory-bar">
+    <div class="inv-slot" data-target="#about" data-tooltip="About Me" tabindex="0" role="button">
+      <span class="inv-icon icon-sword">⚔️</span>
+      <span class="slot-key">1</span>
+    </div>
+    <div class="inv-slot" data-target="#education" data-tooltip="Education" tabindex="0" role="button">
+      <span class="inv-icon icon-book">📖</span>
+      <span class="slot-key">2</span>
+    </div>
+    <div class="inv-slot" data-target="#skills" data-tooltip="Skills" tabindex="0" role="button">
+      <span class="inv-icon icon-emerald">💚</span>
+      <span class="slot-key">3</span>
+    </div>
+    <div class="inv-slot" data-target="#projects" data-tooltip="Projects" tabindex="0" role="button">
+      <span class="inv-icon icon-chest">🧰</span>
+      <span class="slot-key">4</span>
+    </div>
+    <div class="inv-slot" data-target="#achievements" data-tooltip="Achievements" tabindex="0" role="button">
+      <span class="inv-icon icon-trophy">🏆</span>
+      <span class="slot-key">5</span>
+    </div>
+    <div class="inv-slot" data-target="#contact" data-tooltip="Contact" tabindex="0" role="button">
+      <span class="inv-icon icon-compass">🧭</span>
+      <span class="slot-key">6</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero">
+  <div class="panorama" aria-hidden="true">
+    <div class="sky-layer"></div>
+    <div class="cloud-layer c1"></div>
+    <div class="cloud-layer c2"></div>
+    <div class="hill-layer far"></div>
+    <div class="hill-layer near"></div>
+    <div class="particles" id="hero-particles"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ A Minecraft-Themed Portfolio ✦</p>
+    <h1 class="hero-title">
+      <span class="title-line">DIHYA</span><span class="title-line accent">CRAFT</span>
+    </h1>
+    <p class="hero-subtitle">Level 17 Commerce Student</p>
+    <p class="hero-tags">Violinist <span class="dot">•</span> Future Entrepreneur <span class="dot">•</span> Sports Enthusiast</p>
+
+    <div class="hero-buttons">
+      <a href="#about" class="mc-btn mc-btn-primary" data-target="#about">
+        <span class="btn-icon">🎒</span> Enter Inventory
+      </a>
+      <a href="#projects" class="mc-btn" data-target="#projects">
+        <span class="btn-icon">🧰</span> View Projects
+      </a>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span class="hint-block"></span>
+      <span>Scroll to explore</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ABOUT — INSIDE THE WOODEN HOUSE ============ -->
+<section id="about" class="section house-section" data-reveal>
+  <div class="torch torch-left" aria-hidden="true"><span class="flame"></span></div>
+  <div class="torch torch-right" aria-hidden="true"><span class="flame"></span></div>
+
+  <div class="section-heading">
+    <span class="section-icon">⚔️</span>
+    <h2>About Me</h2>
+    <p class="section-sub">Step inside the house. The signs tell the story.</p>
+  </div>
+
+  <div class="signboard-grid">
+    <div class="signboard" data-reveal>
+      <span class="sign-label">Name</span>
+      <span class="sign-value">Dhiya Umapathy</span>
+    </div>
+    <div class="signboard" data-reveal>
+      <span class="sign-label">Class</span>
+      <span class="sign-value">11-B · Commerce, CBSE</span>
+    </div>
+    <div class="signboard" data-reveal>
+      <span class="sign-label">Location</span>
+      <span class="sign-value">Chennai, India</span>
+    </div>
+    <div class="signboard signboard-wide" data-reveal>
+      <span class="sign-label">Passion</span>
+      <span class="sign-value">Web Development · Violin · Leadership · Sports</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION — STONE PATHWAY ============ -->
+<section id="education" class="section" data-reveal>
+  <div class="section-heading">
+    <span class="section-icon">📖</span>
+    <h2>Education</h2>
+    <p class="section-sub">A stone path, one block at a time.</p>
+  </div>
+
+  <div class="path-track">
+    <div class="path-line" aria-hidden="true"></div>
+
+    <div class="path-node done" data-reveal>
+      <span class="node-block">🪨</span>
+      <div class="node-card">
+        <span class="node-title">Class 10 — Graduate</span>
+        <span class="node-desc">Completed secondary schooling, building the foundation for what came next.</span>
+      </div>
+    </div>
+
+    <div class="path-node active" data-reveal>
+      <span class="node-block">🧱</span>
+      <div class="node-card">
+        <span class="node-title">Class 11 — Commerce (CBSE)</span>
+        <span class="node-desc">Currently studying Commerce, exploring Accountancy, Business Studies, and Economics.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS — CRAFTING TABLE ============ -->
+<section id="skills" class="section" data-reveal>
+  <div class="section-heading">
+    <span class="section-icon">💚</span>
+    <h2>Skills</h2>
+    <p class="section-sub">Place the items. Craft the result. Click a slot to forge a skill.</p>
+  </div>
+
+  <div class="crafting-wrap">
+    <div class="crafting-table" id="crafting-table">
+      <div class="crafting-grid" id="crafting-grid"></div>
+      <div class="crafting-arrow">➜</div>
+      <div class="crafting-output" id="crafting-output">
+        <span class="output-slot-empty">?</span>
+      </div>
+    </div>
+    <p class="craft-hint" id="craft-hint">Tap any ingredient to craft that skill.</p>
+  </div>
+
+  <div class="skill-cards" id="skill-cards"></div>
+</section>
+
+<!-- ============ PROJECTS — TREASURE CHESTS ============ -->
+<section id="projects" class="section" data-reveal>
+  <div class="section-heading">
+    <span class="section-icon">🧰</span>
+    <h2>Projects</h2>
+    <p class="section-sub">Open a chest to see what's inside.</p>
+  </div>
+
+  <div class="chest-grid" id="chest-grid"></div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements" class="section" data-reveal>
+  <div class="section-heading">
+    <span class="section-icon">🏆</span>
+    <h2>Achievement Wall</h2>
+    <p class="section-sub">Advancements unlocked along the way.</p>
+  </div>
+
+  <div class="advancement-grid" id="advancement-grid"></div>
+</section>
+
+<!-- ============ CONTACT — NETHER PORTAL ============ -->
+<section id="contact" class="section portal-section" data-reveal>
+  <div class="section-heading">
+    <span class="section-icon">🧭</span>
+    <h2>Contact Portal</h2>
+    <p class="section-sub">Step through to send a message.</p>
+  </div>
+
+  <div class="portal-wrap">
+    <div class="portal-frame">
+      <div class="portal-glow" aria-hidden="true"></div>
+      <div class="portal-particles" id="portal-particles" aria-hidden="true"></div>
+      <div class="portal-inner">
+        <span class="portal-label">Email</span>
+        <a href="mailto:dhiyatheprogirl@gmail.com" class="portal-email" id="portal-email">dhiyatheprogirl@gmail.com</a>
+        <button class="mc-btn mc-btn-small" id="copy-email-btn">
+          <span class="btn-icon">📋</span> Copy Email
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER — HOTBAR ============ -->
+<footer id="hotbar-footer">
+  <div class="hotbar-status">
+    <div class="hearts" id="hearts-row" aria-label="Health"></div>
+    <div class="hunger" id="hunger-row" aria-label="Hunger"></div>
+  </div>
+
+  <div class="hotbar-row" id="hotbar-row" aria-hidden="true"></div>
+
+  <div class="xp-track">
+    <div class="xp-fill" id="xp-fill"></div>
+    <div class="xp-level-badge" id="xp-level-badge">17</div>
+  </div>
+
+  <p class="footer-credit">DhiyaCraft — built block by block by Dhiya Umapathy · <span id="footer-year"></span></p>
+</footer>
+
+<!-- Hidden diamond block easter egg lives somewhere in the DOM via JS -->
+
+<script src="script.js"></script>
+</body>
+</html>
